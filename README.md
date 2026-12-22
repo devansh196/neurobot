@@ -1,58 +1,26 @@
-# NeuroBot: EEG-Driven Brain-Controlled Robot 🧠🤖
+# NeuroBot: EEG decoding of Hindi imagined speech
 
-NeuroBot is a project by **Group 18** for the **Design Practicum (IC 201P)** at the **Indian Institute of Technology Mandi**, aimed at building a robotic system controlled by brain signals using **Electroencephalography (EEG)**.
+Group 18, Design Practicum (IC 201P), IIT Mandi.
 
-This project demonstrates a **proof-of-concept Brain-Computer Interface (BCI)** that can decode a user's *imagined words* from non-invasive EEG signals and use them to either command a robotic system or display the decoded words on a screen.
+A proof of concept with two parts: decoding imagined Hindi words from EEG, and a robotic arm simulation. The two are not yet connected: the arm is driven by typed English/Hinglish commands.
 
----
+## EEG pipeline (`ml-pipeline/`)
+- 64-channel ANT Neuro headset
+- MNE preprocessing: filtering, epoching, baseline correction, pseudo-trial averaging
+- Time-resolved decoding with logistic regression
+  - 4-class direction commands: 50.3% peak accuracy (chance 25%)
+  - Binary word property: 87.5% peak accuracy (chance 50%)
+- A 3D-CNN + LSTM model was also explored
 
-## ✨ Key Features
+Peak figures are the best time point, not an average over the trial.
 
-- **Non-Invasive Control**  
-  Uses EEG signals captured from a headset placed on the scalp.
+Main notebook: `EEG_DataAnalysis+ML_Model.ipynb`
 
-- **Imagined Word Decoding**  
-  Trains a deep learning model to classify specific imagined words from EEG data.
+## Robotic arm (`robotic-arm-simulation/`)
+Flask app, spaCy command parsing and a PyBullet arm with inverse kinematics.
 
-- **Robotic Command System**  
-  Decoded words are classified as:
-  - **Commands** (e.g., *"आगे"* / ahead, *"पीछे"* / back) to move a robotic arm  
-  - **Non-commands** to be displayed on a screen
+    pip install -r requirements.txt
+    python app.py
 
-- **Assistive Communication Potential**  
-  Focuses on language-based BCI, including the under-represented **Hindi language**, to assist users with paralysis or communication impairments.
-
-- **Hybrid Deep Learning Model**  
-  Uses a specialized **3D-CNN + LSTM** hybrid architecture to capture both spatial and temporal EEG patterns effectively.
-
----
-
-## 🎯 Project Goal
-
-To demonstrate that **low-cost EEG technology** can be used to decode imagined words from brain signals and translate them into **real-world physical actions**, such as controlling a robotic system.
-
----
-
-## 🛠️ Technologies Used
-
-- **Data Collection**  
-  High-density **64-channel ANT Neuro EEG headset** (used to create the dataset)
-
-- **Experiment Setup**  
-  **PsychoPy** for visual stimulus presentation using  
-  *Rapid Serial Visual Presentation (RSVP)*
-
-- **Model**  
-  Hybrid Deep Learning architecture combining **CNN** and **LSTM**
-
-- **Hardware (Showcase)**  
-  Microcontroller-controlled object or a simple robotic system
-
----
-
-## 📂 Dataset
-
-The EEG dataset used for this project can be downloaded from the link below:
-
-🔗 **Google Drive:**  
-https://drive.google.com/drive/folders/1scRpbIvDKUIgq61dU386H4zd_zc1WAH1?usp=sharing
+## Dataset
+[Google Drive](https://drive.google.com/drive/folders/1scRpbIvDKUIgq61dU386H4zd_zc1WAH1?usp=sharing)
